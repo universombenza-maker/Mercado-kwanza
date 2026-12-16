@@ -99,7 +99,7 @@ export default function App() {
   const loadAdmin = useCallback(async () => {
     if (!supabase || !isAdmin) return;
     const [{data:u},{data:t},{data:b},{data:r},{data:a},{data:l},{data:tx},{data:w}] = await Promise.all([
-      supabase.from('profiles').select('id,account_type,username,display_name,store_name,is_suspended,created_at').order('created_at',{ascending:false}).limit(150),
+      supabase.from('profiles').select('id,account_type,username,display_name,store_name,email,is_suspended,created_at').order('created_at',{ascending:false}).limit(150),
       supabase.from('credit_topup_requests').select('*,profiles(display_name,store_name,username)').order('created_at',{ascending:false}).limit(100),
       supabase.from('blue_badges').select('*,profiles(display_name,store_name,username,account_type)').order('created_at',{ascending:false}).limit(100),
       supabase.from('reports').select('*').order('created_at',{ascending:false}).limit(100),
