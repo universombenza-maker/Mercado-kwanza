@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Mercado Kwanza</title>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd75a"/><stop offset="1" stop-color="#d99b16"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="#171717"/>
+<path d="M120 205h272l-25 205H145z" fill="url(#gold)"/>
+<path d="M190 210v-36c0-43 29-72 66-72s66 29 66 72v36" fill="none" stroke="#f7c94b" stroke-width="25" stroke-linecap="round"/>
+<path d="M178 275v78m0-78 42 48 42-48v78" fill="none" stroke="#171717" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M288 276h52m-52 0v34h42m-42 0v43h52" fill="none" stroke="#171717" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="380" cy="132" r="44" fill="#fff" stroke="#171717" stroke-width="8"/>
+<path d="M380 106v52m-17-39c5-9 29-9 34 1 7 14-8 18-18 20s-18 8-15 19c4 13 27 14 35 3" fill="none" stroke="#171717" stroke-width="10" stroke-linecap="round"/>
+</svg>
