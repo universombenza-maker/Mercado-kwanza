@@ -64,9 +64,11 @@ export default function App() {
       supabase.from('wallets').select('balance_credits').eq('user_id',user.id).maybeSingle(),
       supabase.from('credit_topup_requests').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20),
       supabase.from('notifications').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20),
-      supabase.from('listings').select('id,title,status,price_kz,created_at').eq('seller_id',user.id).order('created_at',{ascending:false})
+      supabase.from('listings').select('id,title,status,price_kz,created_at').eq('seller_id',user.id).order('created_at',{ascending:false}),
+      supabase.from('profiles').select('listing_bonus_slots,is_suspended').eq('id',user.id).maybeSingle()
     ]);
-    setWallet(w || {balance_credits:0}); setTopups(t||[]); setNotifications(n||[]); setMyListings(mine||[]);
+    if(profile?.is_suspended){await supabase.auth.signOut();setNotice('A tua conta está suspensa. Contacta a administração.');return;}
+    setWallet({...({balance_credits:0}),...(w||{}),listing_bonus_slots:profile?.listing_bonus_slots||0}); setTopups(t||[]); setNotifications(n||[]); setMyListings(mine||[]);
     const {data:adminFlag} = await supabase.rpc('is_current_user_admin');
     setIsAdmin(Boolean(adminFlag));
   },[]);
