@@ -60,7 +60,7 @@ export default function App() {
 
   const loadAccount = useCallback(async user => {
     if (!supabase || !user) return;
-    const [{data:w},{data:t},{data:n},{data:mine}] = await Promise.all([
+    const [{data:w},{data:t},{data:n},{data:mine},{data:profile}] = await Promise.all([
       supabase.from('wallets').select('balance_credits').eq('user_id',user.id).maybeSingle(),
       supabase.from('credit_topup_requests').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20),
       supabase.from('notifications').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20),
@@ -139,7 +139,7 @@ export default function App() {
     const [one,two]=[session.user.id,seller].sort();
     let {data:conv,error}=await supabase.from('conversations').select('id').eq('participant_one',one).eq('participant_two',two).maybeSingle();
     if(!conv){const made=await supabase.from('conversations').insert({participant_one:one,participant_two:two}).select('id').single();if(made.error && made.error.code!=='23505'){setNotice(made.error.message);return;}conv=made.data;if(!conv){const again=await supabase.from('conversations').select('id').eq('participant_one',one).eq('participant_two',two).single();conv=again.data;}}
-    setChatWith(seller);setConversationId(conv.id);const {data:msgs}=await supabase.from('messages').select('*,profiles:sender_id(display_name,username)').eq('conversation_id',conv.id).order('created_at');setMessages(msgs||[]);setPage('chat');
+    setChatWith(seller);setConversationId(conv.id);const {data:msgs}=await supabase.from('messages').select('*').eq('conversation_id',conv.id).order('created_at');setMessages(msgs||[]);setPage('chat');
   }
   async function sendMessage(e){e.preventDefault();if(!messageText.trim()||!conversationId)return;const {data,error}=await supabase.from('messages').insert({conversation_id:conversationId,sender_id:session.user.id,body:messageText.trim()}).select('*').single();if(error){setNotice(error.message);return;}setMessages(v=>[...v,data]);setMessageText('');}
   async function refreshMessages(){if(!conversationId)return;const {data}=await supabase.from('messages').select('*').eq('conversation_id',conversationId).order('created_at');setMessages(data||[]);}
