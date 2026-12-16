@@ -4,3 +4,29 @@
 .profile-cover{height:150px;width:100%;border-radius:13px;background:linear-gradient(135deg,#171717,#51401b);background-position:center;background-size:cover;display:flex;align-items:flex-end;padding:12px;margin-bottom:0}.profile-cover span{font-size:11px;color:#fff;background:#0008;border-radius:20px;padding:5px 9px}.profile-heading{position:relative;margin-top:-28px;padding:0 10px;z-index:1}.profile-heading>img,.profile-heading>.avatar-placeholder{border:4px solid #fff;width:76px;height:76px;flex-shrink:0}.profile-form label{font-weight:700}.profile-form input[type=file]{font-size:12px;background:#faf9f6;border:1px dashed #d8d3c8;border-radius:8px;width:100%}
 
 .admin-panel input{width:100%;margin:8px 0 14px}.admin-item{background:#fff;border:1px solid #e8e5dd;border-radius:12px;padding:14px;margin:10px 0;display:grid;gap:8px}.admin-item>small{color:#777;overflow-wrap:anywhere}.admin-item .row-actions{display:flex;flex-wrap:wrap;gap:8px}.admin-item .row-actions button{flex:1;min-width:130px}.admin-stats>div{min-width:130px}.admin-stats strong{overflow-wrap:anywhere}.admin-tabs{display:flex;overflow-x:auto;gap:8px;padding-bottom:8px}.admin-tabs button{white-space:nowrap}
+
+/* Mercado Kwanza — identidade visual marketplace profissional */
+:root{--mk-red:#e53225;--mk-orange:#ff6a00;--mk-ink:#202124;--mk-muted:#70757a;--mk-line:#ececec;--mk-bg:#f5f6f8}
+body{background:var(--mk-bg);color:var(--mk-ink);font-family:Inter,Arial,sans-serif}
+header{height:76px;background:#fff;border-bottom:1px solid var(--mk-line);box-shadow:0 2px 12px #11100008;padding:0 max(4vw,18px)}
+.logo{gap:12px}.logo img{width:52px;height:52px}.logo span{font-size:18px;letter-spacing:-.4px}.logo small{font-size:9px;color:#8b8b8b}
+.header-actions{gap:10px}.header-actions .outline{border-color:#dedede;border-radius:22px;padding:10px 17px;background:#fff;color:#333}.header-actions .outline:hover{border-color:var(--mk-red);color:var(--mk-red)}
+.admin-header-btn{background:#202124;color:#fff;border:0;border-radius:22px;padding:10px 16px;font-size:12px;font-weight:800}
+.hero{background:linear-gradient(110deg,#fff5ef 0%,#fff 58%,#fff0e8 100%);color:#222;min-height:320px;padding:48px max(7vw,22px);border-bottom:1px solid #f3e4dc}
+.hero label{color:var(--mk-red);letter-spacing:1.6px}.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.08;color:#202124}.hero h1 i{color:var(--mk-red)}.hero p{color:#666;max-width:540px}.hero .gold{background:linear-gradient(90deg,var(--mk-red),var(--mk-orange));color:#fff;border-radius:24px;padding:14px 25px;box-shadow:0 5px 14px #e532252b}
+.hero-icon{background:#fff;border:1px solid #f3e2d9;border-radius:28px;width:210px;height:210px;box-shadow:0 12px 35px #9b43200d}
+.search{max-width:1120px;margin:-23px auto 0;border:2px solid var(--mk-red);border-radius:30px;padding:7px 8px 7px 20px;box-shadow:0 8px 24px #2220000d}
+.search input{font-size:15px}.search button{background:linear-gradient(90deg,var(--mk-red),var(--mk-orange));border-radius:24px;padding:12px 26px;font-weight:800}
+.section{max-width:1200px;margin:42px auto}.section>label{color:var(--mk-red)}.section h2{font-size:25px;letter-spacing:-.5px}
+.cats{grid-template-columns:repeat(5,1fr);gap:12px}.cats button{border:1px solid #eee;border-radius:13px;min-height:68px;transition:transform .15s,border-color .15s}.cats button:hover{transform:translateY(-2px);border-color:#f1b6a9}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.grid article{border:1px solid #ececec;border-radius:13px;box-shadow:0 2px 8px #00000005;transition:transform .16s,box-shadow .16s}.grid article:hover{transform:translateY(-3px);box-shadow:0 10px 24px #00000010}
+.photo{height:185px;background:#f2f2f2}.pinfo{gap:8px}.pinfo strong{color:var(--mk-red);font-size:17px}.pinfo> b{font-size:13px;line-height:1.4;min-height:35px}.small-btn{border-radius:20px}.outline.small-btn:hover{border-color:var(--mk-red);color:var(--mk-red)}
+.sponsored-wrap{max-width:1200px}.sponsored-card{border-radius:14px;border-color:#f0e2dc;box-shadow:0 3px 12px #00000006}.sponsored-card small{color:var(--mk-red)}
+.account-card,.admin-panel,.admin-stats>div,.wallet-balance{border-radius:14px;box-shadow:0 2px 10px #00000005}
+.gold{background:linear-gradient(90deg,var(--mk-red),var(--mk-orange));color:#fff;border-radius:22px}
+.admin-tabs button.selected{background:var(--mk-red);border-color:var(--mk-red)}
+.admin-entry{border:1px solid #ddd;border-radius:50%;width:34px;height:34px}
+footer{background:#fff;border-top:1px solid var(--mk-line)}
+nav{box-shadow:0 -4px 16px #00000008}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){header{height:64px;padding:0 12px}.logo img{width:42px;height:42px}.logo span{font-size:14px}.header-actions{gap:5px}.header-actions .outline{padding:8px 10px;font-size:10px}.admin-header-btn{padding:8px 10px;font-size:10px}.hero{min-height:260px;padding:32px 16px}.hero h1{font-size:32px}.hero-icon{width:88px;height:88px;padding:10px;border-radius:20px}.search{margin:-17px 10px 0;border-radius:24px;padding:5px 6px 5px 13px}.search input{font-size:12px}.search button{padding:10px 14px;font-size:11px}.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:135px}.section{margin:30px auto}.section h2{font-size:21px}}
